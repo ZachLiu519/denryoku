@@ -28,8 +28,8 @@ So you get a real dial: quieter and cooler than default, faster than LPM.
 
 ## Install
 
-Requires macOS 14+ on Apple Silicon, and the Command Line Tools (or Xcode) for
-the `swift` compiler.
+Requires macOS 14+ on Apple Silicon and Swift 6.0 or later from the Xcode Command
+Line Tools or Xcode.
 
 ### From source
 
@@ -47,7 +47,8 @@ brew tap ZachLiu519/tap https://github.com/ZachLiu519/denryoku
 brew install ZachLiu519/tap/denryoku
 ```
 
-See [`Formula/denryoku.rb`](Formula/denryoku.rb).
+The [formula](Formula/denryoku.rb) builds a pinned source snapshot. To build
+the latest commit on `main`, add `--HEAD` to the install command.
 
 ## Usage
 
