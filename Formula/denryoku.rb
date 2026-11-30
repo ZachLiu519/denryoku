@@ -1,31 +1,18 @@
-# Homebrew formula for denryoku.
-#
-# This builds the CLI from source with SwiftPM. The Command Line Tools (or
-# Xcode) provide the `swift` compiler — no extra toolchain needed.
-#
-# Tap + install (once published to GitHub):
-#   brew tap ZachLiu519/tap https://github.com/ZachLiu519/denryoku
-#   brew install ZachLiu519/tap/denryoku
-#
-# Or install the latest commit directly:
-#   brew install --HEAD ZachLiu519/tap/denryoku
-#
-# Before the first tagged release, fill in `url` + `sha256` (get the sha with:
-#   curl -sL <tarball-url> | shasum -a 256
-# ).
 class Denryoku < Formula
   desc "Granular CPU power tiers for Apple Silicon Macs via AppleCLPC"
   homepage "https://github.com/ZachLiu519/denryoku"
-  url "https://github.com/ZachLiu519/denryoku/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "CHANGE_ME_RELEASE_TARBALL_SHA256"
+  # Pin a source snapshot until the first release is tagged.
+  url "https://github.com/ZachLiu519/denryoku/archive/24daf7d3e8f54270a4b4f3e4615c107adda348f3.tar.gz"
+  version "0.1.0"
+  sha256 "07d565393d5c79002df2972f6e3b6ed0786b8a6d6b57c3d64502e2de33a0c639"
   license "MIT"
   head "https://github.com/ZachLiu519/denryoku.git", branch: "main"
 
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :sonoma
 
   def install
-    system "swift", "build", "--disable-sandbox", "-c", "release"
+    system "swift", "build", *std_swift_args, "--product", "denryoku"
     bin.install ".build/release/denryoku"
   end
 
